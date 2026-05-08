@@ -1,0 +1,1234 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{% translate "Verwaltung — Kundenportal" %}{% endblock %}
+
+{% block content %}
+<div class="portal-layout">
+
+  <!-- Sidebar -->
+  <aside class="portal-sidebar">
+    <div class="sidebar-header">
+      <img src="{% static 'imgs/seaterra_logo.png' %}" alt="Logo" class="sidebar-logo">
+      <span class="sidebar-title">{% translate "Verwaltung" %}</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <p class="nav-section-label">{% translate "Downloads" %}</p>
+      <a href="#" class="nav-item active" data-tab="manuals">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0118 18a8.966 8.966 0 00-6 2.292m0-14.25v14.25" />
+        </svg>
+        {% translate "Handbücher" %}
+      </a>
+      <a href="#" class="nav-item" data-tab="software">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25" />
+        </svg>
+        {% translate "Software" %}
+      </a>
+      <a href="#" class="nav-item" data-tab="data">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 2.625c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125m16.5 5.625c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125" />
+        </svg>
+        {% translate "Messdaten" %}
+      </a>
+
+      <p class="nav-section-label" style="margin-top:20px;">{% translate "Verwaltung" %}</p>
+      <a href="#" class="nav-item" data-tab="organizations">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" />
+        </svg>
+        {% translate "Unternehmen" %}
+      </a>
+      <a href="#" class="nav-item" data-tab="users">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
+        </svg>
+        {% translate "Benutzer" %}
+      </a>
+
+      <p class="nav-section-label" style="margin-top:20px;">{% translate "Support" %}</p>
+      <a href="#" class="nav-item" data-tab="tickets">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-5.25h5.25M7.5 15h3M3.375 5.25c-.621 0-1.125.504-1.125 1.125v3.026a2.999 2.999 0 010 5.198v3.026c0 .621.504 1.125 1.125 1.125h17.25c.621 0 1.125-.504 1.125-1.125v-3.026a2.999 2.999 0 010-5.198V6.375c0-.621-.504-1.125-1.125-1.125H3.375z" />
+        </svg>
+        {% translate "Tickets" %}
+        {% if open_ticket_count %}<span class="nav-badge">{{ open_ticket_count }}</span>{% endif %}
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar staff">{{ request.user.username|first|upper }}</div>
+        <div class="user-details">
+          <span class="user-name">{{ request.user.get_full_name|default:request.user.username }}</span>
+          <span class="user-role">{% translate "Administrator" %}</span>
+        </div>
+      </div>
+      <form method="post" action="{% url 'logout' %}" class="logout-form">
+  {% csrf_token %}
+  <button type="submit" class="logout-btn" title="{% translate 'Abmelden' %}">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" />
+    </svg>
+  </button>
+</form>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main class="portal-main">
+
+    <!-- Manuals tab -->
+    <div class="tab-panel active" id="tab-manuals">
+      <div class="panel-header">
+        <h2 class="panel-title">{% translate "Handbücher" %}</h2>
+        <span class="panel-count">{{ manuals|length }} {% translate "Dateien" %}</span>
+      </div>
+
+      <!-- Upload form -->
+      <div class="upload-card">
+        <h3 class="upload-title">{% translate "Handbuch hochladen" %}</h3>
+        <form method="post" enctype="multipart/form-data" action="{% url 'upload_manual' %}">
+          {% csrf_token %}
+          <div class="upload-grid">
+            <div class="form-group">
+              <label class="form-label">{% translate "Name" %}</label>
+              <input type="text" name="name" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">{% translate "Datei" %}</label>
+              <input type="file" name="file" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">{% translate "Unternehmen" %}</label>
+              <select name="organizations" class="form-control" multiple required>
+                {% for org in organizations %}
+                <option value="{{ org.pk }}">{{ org.name }}</option>
+                {% endfor %}
+              </select>
+              <span class="form-hint">{% translate "Strg+Klick für Mehrfachauswahl" %}</span>
+            </div>
+            <div class="form-group form-group--full">
+              <label class="form-label">{% translate "Beschreibung" %}</label>
+              <textarea name="description" class="form-control" rows="2"></textarea>
+            </div>
+          </div>
+          <button type="submit" class="upload-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+            </svg>
+            {% translate "Hochladen" %}
+          </button>
+        </form>
+      </div>
+
+      <!-- File list -->
+      {% if manuals %}
+      <div class="file-list">
+        {% for item in manuals %}
+        <div class="file-card">
+          <div class="file-icon file-icon--pdf">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+            </svg>
+          </div>
+          <div class="file-info">
+            <span class="file-name">{{ item.name }}</span>
+            {% if item.description %}<p class="file-description">{{ item.description }}</p>{% endif %}
+            <div class="file-meta-row">
+              <span class="file-meta">{{ item.created_at|date:"d.m.Y" }}</span>
+              <div class="org-tags">
+                {% for org in item.organizations.all %}
+                <span class="org-tag">{{ org.name }}</span>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+          <div class="file-actions">
+            <a href="{{ item.file.url }}" class="action-btn action-btn--download" download title="{% translate 'Herunterladen' %}">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+              </svg>
+            </a>
+            <button class="action-btn action-btn--edit" title="{% translate 'Bearbeiten' %}"
+              data-edit-type="manual"
+              data-edit-pk="{{ item.pk }}"
+              data-edit-name="{{ item.name }}"
+              data-edit-description="{{ item.description|default:'' }}"
+              data-edit-orgs="{% for org in item.organizations.all %}{{ org.pk }},{% endfor %}">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125" />
+              </svg>
+            </button>
+            <a href="{% url 'delete_manual' item.pk %}" class="action-btn action-btn--delete" title="{% translate 'Löschen' %}" onclick="return confirm('{% translate "Wirklich löschen?" %}')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+              </svg>
+            </a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state"><p>{% translate "Noch keine Handbücher hochgeladen." %}</p></div>
+      {% endif %}
+    </div>
+
+    <!-- Software tab -->
+    <div class="tab-panel" id="tab-software">
+      <div class="panel-header">
+        <h2 class="panel-title">{% translate "Software" %}</h2>
+        <span class="panel-count">{{ software|length }} {% translate "Dateien" %}</span>
+      </div>
+
+      <div class="upload-card">
+        <h3 class="upload-title">{% translate "Software hochladen" %}</h3>
+        <form method="post" enctype="multipart/form-data" action="{% url 'upload_software' %}">
+          {% csrf_token %}
+          <div class="upload-grid">
+            <div class="form-group">
+              <label class="form-label">{% translate "Name" %}</label>
+              <input type="text" name="name" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">{% translate "Datei" %}</label>
+              <input type="file" name="file" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">{% translate "Unternehmen" %}</label>
+              <select name="organizations" class="form-control" multiple required>
+                {% for org in organizations %}
+                <option value="{{ org.pk }}">{{ org.name }}</option>
+                {% endfor %}
+              </select>
+              <span class="form-hint">{% translate "Strg+Klick für Mehrfachauswahl" %}</span>
+            </div>
+            <div class="form-group form-group--full">
+              <label class="form-label">{% translate "Beschreibung" %}</label>
+              <textarea name="description" class="form-control" rows="2"></textarea>
+            </div>
+          </div>
+          <button type="submit" class="upload-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+            </svg>
+            {% translate "Hochladen" %}
+          </button>
+        </form>
+      </div>
+
+      {% if software %}
+      <div class="file-list">
+        {% for item in software %}
+        <div class="file-card">
+          <div class="file-icon file-icon--software">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25" />
+            </svg>
+          </div>
+          <div class="file-info">
+            <div>
+              <span class="file-name">{{ item.name }}</span>
+            </div>
+            {% if item.description %}<p class="file-description">{{ item.description }}</p>{% endif %}
+            <div class="file-meta-row">
+              <span class="file-meta">{{ item.created_at|date:"d.m.Y" }}</span>
+              <div class="org-tags">
+                {% for org in item.organizations.all %}
+                <span class="org-tag">{{ org.name }}</span>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+          <div class="file-actions">
+            <a href="{{ item.file.url }}" class="action-btn action-btn--download" download title="{% translate 'Herunterladen' %}">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+              </svg>
+            </a>
+            <button class="action-btn action-btn--edit" title="{% translate 'Bearbeiten' %}"
+              data-edit-type="software"
+              data-edit-pk="{{ item.pk }}"
+              data-edit-name="{{ item.name }}"
+              data-edit-description="{{ item.description|default:'' }}"
+              data-edit-orgs="{% for org in item.organizations.all %}{{ org.pk }},{% endfor %}">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125" />
+              </svg>
+            </button>
+            <a href="{% url 'delete_software' item.pk %}" class="action-btn action-btn--delete" title="{% translate 'Löschen' %}" onclick="return confirm('{% translate "Wirklich löschen?" %}')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+              </svg>
+            </a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state"><p>{% translate "Noch keine Software hochgeladen." %}</p></div>
+      {% endif %}
+    </div>
+
+    <!-- Data tab -->
+    <div class="tab-panel" id="tab-data">
+      <div class="panel-header">
+        <h2 class="panel-title">{% translate "Messdaten" %}</h2>
+        <span class="panel-count">{{ data|length }} {% translate "Dateien" %}</span>
+      </div>
+
+      <div class="upload-card">
+        <h3 class="upload-title">{% translate "Messdaten hochladen" %}</h3>
+        <form method="post" enctype="multipart/form-data" action="{% url 'upload_data' %}">
+          {% csrf_token %}
+          <div class="upload-grid">
+            <div class="form-group">
+              <label class="form-label">{% translate "Name" %}</label>
+              <input type="text" name="name" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">{% translate "Datei" %}</label>
+              <input type="file" name="file" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">{% translate "Unternehmen" %}</label>
+              <select name="organizations" class="form-control" multiple required>
+                {% for org in organizations %}
+                <option value="{{ org.pk }}">{{ org.name }}</option>
+                {% endfor %}
+              </select>
+              <span class="form-hint">{% translate "Strg+Klick für Mehrfachauswahl" %}</span>
+            </div>
+            <div class="form-group form-group--full">
+              <label class="form-label">{% translate "Beschreibung" %}</label>
+              <textarea name="description" class="form-control" rows="2"></textarea>
+            </div>
+          </div>
+          <button type="submit" class="upload-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+            </svg>
+            {% translate "Hochladen" %}
+          </button>
+        </form>
+      </div>
+
+      {% if data %}
+      <div class="file-list">
+        {% for item in data %}
+        <div class="file-card">
+          <div class="file-icon file-icon--data">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 2.625c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125m16.5 5.625c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125" />
+            </svg>
+          </div>
+          <div class="file-info">
+            <span class="file-name">{{ item.name }}</span>
+            {% if item.description %}<p class="file-description">{{ item.description }}</p>{% endif %}
+            <div class="file-meta-row">
+              <span class="file-meta">{{ item.created_at|date:"d.m.Y" }}</span>
+              <div class="org-tags">
+                {% for org in item.organizations.all %}
+                <span class="org-tag">{{ org.name }}</span>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+          <div class="file-actions">
+            <a href="{{ item.file.url }}" class="action-btn action-btn--download" download title="{% translate 'Herunterladen' %}">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+              </svg>
+            </a>
+            <button class="action-btn action-btn--edit" title="{% translate 'Bearbeiten' %}"
+              data-edit-type="data"
+              data-edit-pk="{{ item.pk }}"
+              data-edit-name="{{ item.name }}"
+              data-edit-description="{{ item.description|default:'' }}"
+              data-edit-orgs="{% for org in item.organizations.all %}{{ org.pk }},{% endfor %}">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125" />
+              </svg>
+            </button>
+            <a href="{% url 'delete_data' item.pk %}" class="action-btn action-btn--delete" title="{% translate 'Löschen' %}" onclick="return confirm('{% translate "Wirklich löschen?" %}')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+              </svg>
+            </a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state"><p>{% translate "Noch keine Messdaten hochgeladen." %}</p></div>
+      {% endif %}
+    </div>
+
+    <!-- Organizations tab -->
+    <div class="tab-panel" id="tab-organizations">
+      <div class="panel-header">
+        <h2 class="panel-title">{% translate "Unternehmen" %}</h2>
+        <span class="panel-count">{{ organizations|length }}</span>
+      </div>
+
+      <div class="upload-card">
+        <h3 class="upload-title">{% translate "Unternehmen hinzufügen" %}</h3>
+        <form method="post" enctype="multipart/form-data" action="{% url 'create_organization' %}">
+          {% csrf_token %}
+          <div class="upload-grid">
+            <div class="form-group">
+              <label class="form-label">{% translate "Name" %}</label>
+              <input type="text" name="name" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">{% translate "Logo" %}</label>
+              <input type="file" name="logo" class="form-control" accept="image/*">
+            </div>
+            <div class="form-group">
+              <label class="form-label">{% translate "Telefon" %}</label>
+              <input type="text" name="phone" class="form-control">
+            </div>
+            <div class="form-group form-group--full">
+              <label class="form-label">{% translate "Adresse" %}</label>
+              <input type="text" name="address" class="form-control">
+            </div>
+          </div>
+          <button type="submit" class="upload-btn">{% translate "Hinzufügen" %}</button>
+        </form>
+      </div>
+
+      {% if organizations %}
+      <div class="file-list">
+        {% for org in organizations %}
+        <div class="file-card">
+          <div class="file-icon file-icon--org">
+            {% if org.logo %}
+            <img src="{{ org.logo.url }}" alt="{{ org.name }}" style="width:100%;height:100%;object-fit:contain;border-radius:10px;">
+            {% else %}
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" />
+            </svg>
+            {% endif %}
+          </div>
+          <div class="file-info">
+            <span class="file-name">{{ org.name }}</span>
+            <div class="file-meta-row">
+              {% if org.phone %}<span class="file-meta">{{ org.phone }}</span>{% endif %}
+              {% if org.address %}<span class="file-meta">{{ org.address }}</span>{% endif %}
+              <span class="file-meta">{{ org.members.count }} {% translate "Benutzer" %}</span>
+            </div>
+          </div>
+          <div class="file-actions">
+            <button class="action-btn--edit" title="{% translate 'Bearbeiten' %}"
+              data-org-pk="{{ org.pk }}"
+              data-org-name="{{ org.name }}"
+              data-org-phone="{{ org.phone|default:'' }}"
+              data-org-address="{{ org.address|default:'' }}">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125" />
+              </svg>
+            </button>
+            <a href="{% url 'delete_organization' org.pk %}" class="action-btn action-btn--delete" title="{% translate 'Löschen' %}" onclick="return confirm('{% translate "Wirklich löschen?" %}')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+              </svg>
+            </a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state"><p>{% translate "Noch keine Unternehmen angelegt." %}</p></div>
+      {% endif %}
+    </div>
+
+    <!-- Users tab -->
+    <div class="tab-panel" id="tab-users">
+      <div class="panel-header">
+        <h2 class="panel-title">{% translate "Benutzer" %}</h2>
+        <span class="panel-count">{{ users|length }}</span>
+      </div>
+
+      <div class="upload-card">
+        <h3 class="upload-title">{% translate "Benutzer hinzufügen" %}</h3>
+        <form method="post" action="{% url 'create_user' %}">
+          {% csrf_token %}
+          <div class="upload-grid">
+            <div class="form-group">
+              <label class="form-label">{% translate "Benutzername" %}</label>
+              <input type="text" name="username" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">{% translate "E-Mail" %}</label>
+              <input type="email" name="email" class="form-control">
+            </div>
+            <div class="form-group">
+              <label class="form-label">{% translate "Vorname" %}</label>
+              <input type="text" name="first_name" class="form-control">
+            </div>
+            <div class="form-group">
+              <label class="form-label">{% translate "Nachname" %}</label>
+              <input type="text" name="last_name" class="form-control">
+            </div>
+            <div class="form-group">
+              <label class="form-label">{% translate "Passwort" %}</label>
+              <input type="password" name="password" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">{% translate "Unternehmen" %}</label>
+              <select name="organization" class="form-control" required>
+                {% for org in organizations %}
+                <option value="{{ org.pk }}">{{ org.name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="upload-btn">{% translate "Benutzer hinzufügen" %}</button>
+        </form>
+      </div>
+
+      {% if users %}
+      <div class="file-list">
+        {% for u in users %}
+        <div class="file-card">
+          <div class="user-avatar-lg">{{ u.username|first|upper }}</div>
+          <div class="file-info">
+            <span class="file-name">{{ u.get_full_name|default:u.username }}</span>
+            <div class="file-meta-row">
+              <span class="file-meta">{{ u.email|default:"—" }}</span>
+              <span class="org-tag">{{ u.organization.name|default:"—" }}</span>
+              {% if u.is_staff %}<span class="org-tag org-tag--staff">{% translate "Admin" %}</span>{% endif %}
+            </div>
+          </div>
+          <div class="file-actions">
+            <button class="action-btn action-btn--edit" title="{% translate 'Bearbeiten' %}"
+              data-user-pk="{{ u.pk }}"
+              data-user-username="{{ u.username|default:'' }}"
+              data-user-email="{{ u.email|default:'' }}"
+              data-user-first="{{ u.first_name|default:'' }}"
+              data-user-last="{{ u.last_name|default:'' }}"
+              data-user-org="{{ u.organization.pk|default:'' }}"
+              data-user-staff="{{ u.is_staff|yesno:'true,false' }}">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125" />
+              </svg>
+            </button>
+            <button class="action-btn action-btn--key" title="{% translate 'Passwort zurücksetzen' %}"
+              data-user-pk="{{ u.pk }}"
+              data-user-name="{{ u.get_full_name|default:u.username }}">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z" />
+              </svg>
+            </button>
+            <a href="{% url 'delete_user' u.pk %}" class="action-btn action-btn--delete" title="{% translate 'Löschen' %}" onclick="return confirm('{% translate "Wirklich löschen?" %}')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+              </svg>
+            </a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state"><p>{% translate "Noch keine Benutzer angelegt." %}</p></div>
+      {% endif %}
+    </div>
+
+    <!-- Tickets tab -->
+    <div class="tab-panel" id="tab-tickets">
+      <div class="panel-header">
+        <h2 class="panel-title">{% translate "Tickets" %}</h2>
+        <span class="panel-count">{{ tickets|length }}</span>
+      </div>
+
+      {% if tickets %}
+      <div class="file-list">
+        {% for ticket in tickets %}
+        <div class="file-card">
+          <div class="file-icon file-icon--ticket">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-5.25h5.25M7.5 15h3M3.375 5.25c-.621 0-1.125.504-1.125 1.125v3.026a2.999 2.999 0 010 5.198v3.026c0 .621.504 1.125 1.125 1.125h17.25c.621 0 1.125-.504 1.125-1.125v-3.026a2.999 2.999 0 010-5.198V6.375c0-.621-.504-1.125-1.125-1.125H3.375z" />
+            </svg>
+          </div>
+          <div class="file-info">
+            <span class="file-name">{{ ticket.title }}</span>
+            <div class="file-meta-row">
+              <span class="file-meta">{{ ticket.user.get_full_name|default:ticket.user.username }}</span>
+              <span class="org-tag">{{ ticket.organization.name|default:"—" }}</span>
+              <span class="file-meta">{{ ticket.created_at|date:"d.m.Y" }}</span>
+              <span class="status-badge status-badge--{{ ticket.status }}">{{ ticket.get_status_display }}</span>
+            </div>
+            {% if ticket.description %}<p class="file-description">{{ ticket.description|truncatechars:140 }}</p>{% endif %}
+          </div>
+          <div class="file-actions">
+            <!-- Status update -->
+            <form method="post" action="{% url 'update_ticket_status' ticket.pk %}">
+              {% csrf_token %}
+              <select name="status" class="status-select" onchange="this.form.submit()">
+                <option value="open" {% if ticket.status == 'open' %}selected{% endif %}>{% translate "Offen" %}</option>
+                <option value="in_progress" {% if ticket.status == 'in_progress' %}selected{% endif %}>{% translate "In Bearbeitung" %}</option>
+                <option value="resolved" {% if ticket.status == 'resolved' %}selected{% endif %}>{% translate "Abgeschlossen" %}</option>
+              </select>
+            </form>
+            <a href="{% url 'delete_ticket' ticket.pk %}" class="action-btn action-btn--delete" title="{% translate 'Löschen' %}" onclick="return confirm('{% translate "Wirklich löschen?" %}')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+              </svg>
+            </a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state"><p>{% translate "Keine Tickets vorhanden." %}</p></div>
+      {% endif %}
+    </div>
+
+  </main>
+</div>
+
+<style>
+  :root {
+    --sidebar-width: 260px;
+    --bg: #f4f5f7;
+    --sidebar-bg: #1a1f2e;
+    --sidebar-text: #a0a8c0;
+    --sidebar-active: #ffffff;
+    --sidebar-active-bg: rgba(255,255,255,0.08);
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --card-bg: #ffffff;
+    --text-primary: #111827;
+    --text-secondary: #6b7280;
+    --border: #e5e7eb;
+    --radius: 10px;
+  }
+
+  body { background: var(--bg); font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; }
+  .portal-layout { display: flex; min-height: 100vh; }
+
+  .portal-sidebar {
+    width: var(--sidebar-width);
+    background: var(--sidebar-bg);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0; left: 0;
+    height: 100vh;
+    z-index: 100;
+  }
+
+  .sidebar-header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 24px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .sidebar-logo { width: 32px; height: 32px; object-fit: contain; }
+  .sidebar-title { color: #fff; font-weight: 600; font-size: 0.95rem; }
+
+  .sidebar-nav { flex: 1; padding: 20px 12px; overflow-y: auto; }
+
+  .nav-section-label {
+    color: var(--sidebar-text);
+    font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0 8px; margin: 0 0 8px;
+  }
+
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: 8px;
+    color: var(--sidebar-text);
+    text-decoration: none; font-size: 0.9rem; font-weight: 500;
+    transition: background 0.15s, color 0.15s;
+    margin-bottom: 2px;
+  }
+  .nav-item:hover { background: var(--sidebar-active-bg); color: var(--sidebar-active); }
+  .nav-item.active { background: var(--accent); color: #fff; }
+
+  .sidebar-footer {
+    padding: 16px 20px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .user-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+  .user-avatar {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--accent); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.85rem; flex-shrink: 0;
+  }
+  .user-avatar.staff { background: #7c3aed; }
+
+  .user-avatar-lg {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--accent); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1rem; flex-shrink: 0;
+  }
+
+  .user-details { display: flex; flex-direction: column; min-width: 0; }
+  .user-name { color: #fff; font-size: 0.85rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .user-role { color: var(--sidebar-text); font-size: 0.75rem; }
+
+  .logout-btn { color: var(--sidebar-text); transition: color 0.15s; flex-shrink: 0; }
+  .logout-btn:hover { color: #fff; }
+  .logout-form {
+    margin: 0;
+    padding: 0;
+    display: flex;
+   }
+
+  .portal-main { margin-left: var(--sidebar-width); flex: 1; padding: 32px; max-width: 960px; }
+
+  .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+  .tab-panel.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .panel-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px; }
+  .panel-title { font-size: 1.4rem; font-weight: 700; color: var(--text-primary); margin: 0; }
+  .panel-count { font-size: 0.85rem; color: var(--text-secondary); }
+
+  /* Upload card */
+  .upload-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 24px;
+  }
+
+  .upload-title { font-size: 0.95rem; font-weight: 600; color: var(--text-primary); margin: 0 0 16px; }
+
+  .upload-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .form-group { display: flex; flex-direction: column; gap: 4px; }
+  .form-group--full { grid-column: 1 / -1; }
+  .form-label { font-size: 0.82rem; font-weight: 500; color: #374151; }
+
+  .form-control {
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-size: 0.88rem;
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color 0.15s;
+    font-family: inherit;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .form-control:focus { border-color: var(--accent); }
+
+  select.form-control { min-height: 80px; }
+
+  .form-hint { font-size: 0.75rem; color: var(--text-secondary); }
+
+  .upload-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--accent); color: #fff;
+    border: none; border-radius: 8px;
+    padding: 9px 18px; font-size: 0.88rem; font-weight: 600;
+    cursor: pointer; transition: background 0.15s;
+    font-family: inherit;
+  }
+  .upload-btn:hover { background: var(--accent-hover); }
+
+  /* File list */
+  .file-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .file-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    display: flex; align-items: center; gap: 14px;
+    transition: box-shadow 0.15s;
+  }
+  .file-card:hover { box-shadow: 0 3px 12px rgba(0,0,0,0.06); }
+
+  .file-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .file-icon--pdf { background: #fef2f2; color: #dc2626; }
+  .file-icon--software { background: #eff6ff; color: #2563eb; }
+  .file-icon--data { background: #f0fdf4; color: #16a34a; }
+  .file-icon--org { background: #faf5ff; color: #7c3aed; }
+
+  .file-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .file-name { font-weight: 600; color: var(--text-primary); font-size: 0.92rem; }
+
+  .file-version {
+    display: inline-block; background: #eff6ff; color: #2563eb;
+    font-size: 0.72rem; font-weight: 600;
+    padding: 1px 7px; border-radius: 999px; margin-left: 6px;
+  }
+
+  .file-description { color: var(--text-secondary); font-size: 0.83rem; margin: 2px 0 0; line-height: 1.4; }
+
+  .file-meta-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .file-meta { color: #9ca3af; font-size: 0.78rem; }
+
+  .org-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+
+  .org-tag {
+    background: #f3f4f6; color: #374151;
+    font-size: 0.72rem; font-weight: 500;
+    padding: 2px 8px; border-radius: 999px;
+  }
+  .org-tag--staff { background: #ede9fe; color: #7c3aed; }
+
+  .file-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+  .action-btn {
+    width: 32px; height: 32px; border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; transition: background 0.15s;
+  }
+  .action-btn--download { background: #eff6ff; color: #2563eb; }
+  .action-btn--download:hover { background: #dbeafe; color: #2563eb; }
+  .action-btn--delete { background: #fef2f2; color: #dc2626; }
+  .action-btn--delete:hover { background: #fee2e2; color: #dc2626; }
+
+  .empty-state {
+    background: var(--card-bg); border: 1px dashed var(--border);
+    border-radius: var(--radius); padding: 48px;
+    text-align: center; color: var(--text-secondary); font-size: 0.9rem;
+  }
+
+  /* Ticket */
+  .file-icon--ticket { background: #fff7ed; color: #ea580c; }
+
+  .status-badge {
+    font-size: 0.72rem; font-weight: 600;
+    padding: 2px 8px; border-radius: 999px;
+  }
+  .status-badge--open { background: #fef9c3; color: #a16207; }
+  .status-badge--in_progress { background: #eff6ff; color: #2563eb; }
+  .status-badge--resolved { background: #f0fdf4; color: #16a34a; }
+
+  .status-select {
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    padding: 5px 8px;
+    font-size: 0.82rem;
+    font-family: inherit;
+    color: var(--text-primary);
+    background: var(--card-bg);
+    cursor: pointer;
+    outline: none;
+  }
+  .status-select:focus { border-color: var(--accent); }
+
+  /* Nav badge */
+  .nav-badge {
+    margin-left: auto;
+    background: #ef4444;
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    min-width: 18px;
+    text-align: center;
+  }
+</style>
+
+<!-- Edit Modal -->
+<div class="edit-modal-overlay" id="editModal">
+  <div class="edit-modal">
+    <div class="edit-modal-header">
+      <h3 class="edit-modal-title">{% translate "Bearbeiten" %}</h3>
+      <button class="edit-modal-close" id="modalClose">&times;</button>
+    </div>
+    <form method="post" enctype="multipart/form-data" id="editForm">
+      {% csrf_token %}
+      <div class="upload-grid">
+        <div class="form-group form-group--full">
+          <label class="form-label">{% translate "Name" %}</label>
+          <input type="text" name="name" id="editName" class="form-control" required>
+        </div>
+        <div class="form-group form-group--full">
+          <label class="form-label">{% translate "Beschreibung" %}</label>
+          <textarea name="description" id="editDescription" class="form-control" rows="3"></textarea>
+        </div>
+        <div class="form-group form-group--full">
+          <label class="form-label">{% translate "Unternehmen" %}</label>
+          <select name="organizations" id="editOrgs" class="form-control" multiple>
+            {% for org in organizations %}
+            <option value="{{ org.pk }}">{{ org.name }}</option>
+            {% endfor %}
+          </select>
+          <span class="form-hint">{% translate "Strg+Klick für Mehrfachauswahl" %}</span>
+        </div>
+        <div class="form-group form-group--full">
+          <label class="form-label">{% translate "Datei ersetzen (optional)" %}</label>
+          <input type="file" name="file" class="form-control">
+        </div>
+      </div>
+      <div class="edit-modal-footer">
+        <button type="button" class="cancel-btn" id="modalCancel">{% translate "Abbrechen" %}</button>
+        <button type="submit" class="upload-btn">{% translate "Speichern" %}</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<style>
+  .action-btn--edit { background: #f0fdf4; color: #16a34a; }
+  .action-btn--edit:hover { background: #dcfce7; color: #16a34a; }
+
+  .edit-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+  }
+  .edit-modal-overlay.active { display: flex; }
+
+  .edit-modal {
+    background: #fff;
+    border-radius: 12px;
+    padding: 28px;
+    width: 100%;
+    max-width: 520px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    margin: 16px;
+  }
+
+  .edit-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .edit-modal-title { font-size: 1.1rem; font-weight: 700; color: var(--text-primary); margin: 0; }
+
+  .edit-modal-close {
+    background: none; border: none;
+    font-size: 1.4rem; color: var(--text-secondary);
+    cursor: pointer; line-height: 1; padding: 0;
+  }
+  .edit-modal-close:hover { color: var(--text-primary); }
+
+  .edit-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .cancel-btn {
+    background: var(--bg); border: 1.5px solid var(--border);
+    border-radius: 8px; padding: 9px 18px;
+    font-size: 0.88rem; font-weight: 600;
+    cursor: pointer; font-family: inherit;
+    color: var(--text-primary);
+  }
+  .cancel-btn:hover { background: #e5e7eb; }
+
+  select.form-control[multiple] { min-height: 100px; }
+</style>
+
+<!-- Org edit modal -->
+<div class="portal-modal-overlay" id="orgModal">
+  <div class="portal-modal">
+    <div class="portal-modal-header">
+      <h3 class="portal-modal-title">{% translate "Unternehmen bearbeiten" %}</h3>
+      <button class="portal-modal-close" id="orgModalClose">&times;</button>
+    </div>
+    <form method="post" enctype="multipart/form-data" id="orgEditForm">
+      {% csrf_token %}
+      <div class="upload-grid">
+        <div class="form-group form-group--full">
+          <label class="form-label">{% translate "Name" %}</label>
+          <input type="text" name="name" id="orgName" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">{% translate "Telefon" %}</label>
+          <input type="text" name="phone" id="orgPhone" class="form-control">
+        </div>
+        <div class="form-group">
+          <label class="form-label">{% translate "Logo ersetzen (optional)" %}</label>
+          <input type="file" name="logo" class="form-control" accept="image/*">
+        </div>
+        <div class="form-group form-group--full">
+          <label class="form-label">{% translate "Adresse" %}</label>
+          <input type="text" name="address" id="orgAddress" class="form-control">
+        </div>
+      </div>
+      <div class="portal-modal-footer">
+        <button type="button" class="cancel-btn" id="orgModalCancel">{% translate "Abbrechen" %}</button>
+        <button type="submit" class="upload-btn">{% translate "Speichern" %}</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- User edit modal -->
+<div class="portal-modal-overlay" id="userModal">
+  <div class="portal-modal">
+    <div class="portal-modal-header">
+      <h3 class="portal-modal-title">{% translate "Benutzer bearbeiten" %}</h3>
+      <button class="portal-modal-close" id="userModalClose">&times;</button>
+    </div>
+    <form method="post" id="userEditForm">
+      {% csrf_token %}
+      <div class="upload-grid">
+        <div class="form-group">
+          <label class="form-label">{% translate "Username" %}</label>
+          <input type="text" name="username" id="userUsername" class="form-control">
+        </div>
+        <div class="form-group">
+          <label class="form-label">{% translate "Vorname" %}</label>
+          <input type="text" name="first_name" id="userFirst" class="form-control">
+        </div>
+        <div class="form-group">
+          <label class="form-label">{% translate "Nachname" %}</label>
+          <input type="text" name="last_name" id="userLast" class="form-control">
+        </div>
+        <div class="form-group form-group--full">
+          <label class="form-label">{% translate "E-Mail" %}</label>
+          <input type="email" name="email" id="userEmail" class="form-control">
+        </div>
+        <div class="form-group form-group--full">
+          <label class="form-label">{% translate "Unternehmen" %}</label>
+          <select name="organization" id="userOrg" class="form-control">
+            {% for org in organizations %}
+            <option value="{{ org.pk }}">{{ org.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group form-group--full">
+          <label class="form-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+            <input type="checkbox" name="is_staff" id="userIsStaff">
+            {% translate "Administrator" %}
+          </label>
+        </div>
+      </div>
+      <div class="portal-modal-footer">
+        <button type="button" class="cancel-btn" id="userModalCancel">{% translate "Abbrechen" %}</button>
+        <button type="submit" class="upload-btn">{% translate "Speichern" %}</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Password reset modal -->
+<div class="portal-modal-overlay" id="pwModal">
+  <div class="portal-modal">
+    <div class="portal-modal-header">
+      <h3 class="portal-modal-title">{% translate "Passwort zurücksetzen" %}</h3>
+      <button class="portal-modal-close" id="pwModalClose">&times;</button>
+    </div>
+    <form method="post" id="pwForm">
+      {% csrf_token %}
+      <p id="pwUserLabel" style="margin-bottom:16px;color:var(--text-secondary);font-size:0.9rem;"></p>
+      <div class="upload-grid">
+        <div class="form-group form-group--full">
+          <label class="form-label">{% translate "Neues Passwort" %}</label>
+          <input type="password" name="password" id="pwNew" class="form-control" required>
+        </div>
+        <div class="form-group form-group--full">
+          <label class="form-label">{% translate "Passwort bestätigen" %}</label>
+          <input type="password" name="password_confirm" id="pwConfirm" class="form-control" required>
+        </div>
+      </div>
+      <div class="portal-modal-footer">
+        <button type="button" class="cancel-btn" id="pwModalCancel">{% translate "Abbrechen" %}</button>
+        <button type="submit" class="upload-btn">{% translate "Zurücksetzen" %}</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+<script>
+  // Tab switching
+  const navItems = document.querySelectorAll('.nav-item');
+  const panels = document.querySelectorAll('.tab-panel');
+
+  navItems.forEach(item => {
+    item.addEventListener('click', e => {
+      e.preventDefault();
+      const tab = item.dataset.tab;
+      navItems.forEach(n => n.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      item.classList.add('active');
+      document.getElementById('tab-' + tab).classList.add('active');
+    });
+  });
+
+  // Edit modal
+  const modal = document.getElementById('editModal');
+  const editForm = document.getElementById('editForm');
+  const editName = document.getElementById('editName');
+  const editDescription = document.getElementById('editDescription');
+  const editOrgs = document.getElementById('editOrgs');
+
+  const urlMap = {
+    manual: pk => `/edit_manual/${pk}/`,
+    software: pk => `/edit_software/${pk}/`,
+    data: pk => `/edit_data/${pk}/`,
+  };
+
+  document.querySelectorAll('.action-btn--edit[data-edit-type]').forEach(btn => {
+    btn.addEventListener('click', () => {
+        console.log('type:', btn.dataset.editType, 'pk:', btn.dataset.editPk);
+      const type = btn.dataset.editType;
+      const pk = btn.dataset.editPk;
+
+      editForm.action = urlMap[type](pk);
+      editName.value = btn.dataset.editName;
+      editDescription.value = btn.dataset.editDescription;
+
+      const selectedOrgs = btn.dataset.editOrgs.split(',').filter(Boolean);
+      Array.from(editOrgs.options).forEach(opt => {
+        opt.selected = selectedOrgs.includes(opt.value);
+      });
+
+      modal.classList.add('active');
+    });
+  });
+
+  document.getElementById('modalClose').addEventListener('click', () => modal.classList.remove('active'));
+  document.getElementById('modalCancel').addEventListener('click', () => modal.classList.remove('active'));
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('active'); });
+
+  function closeAll() {
+    document.querySelectorAll('.portal-modal-overlay, .edit-modal-overlay').forEach(m => m.classList.remove('active'));
+  }
+
+  // Org edit modal
+  const orgModal = document.getElementById('orgModal');
+  const orgEditForm = document.getElementById('orgEditForm');
+
+  document.querySelectorAll('.action-btn--edit[data-org-pk]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      orgEditForm.action = `/edit_organization/${btn.dataset.orgPk}/`;
+      document.getElementById('orgName').value = btn.dataset.orgName;
+      document.getElementById('orgPhone').value = btn.dataset.orgPhone;
+      document.getElementById('orgAddress').value = btn.dataset.orgAddress;
+      orgModal.classList.add('active');
+    });
+  });
+
+  document.getElementById('orgModalClose').addEventListener('click', closeAll);
+  document.getElementById('orgModalCancel').addEventListener('click', closeAll);
+  orgModal.addEventListener('click', e => { if (e.target === orgModal) closeAll(); });
+
+  // User edit modal
+  const userModal = document.getElementById('userModal');
+  const userEditForm = document.getElementById('userEditForm');
+
+  document.querySelectorAll('.action-btn--edit[data-user-pk]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      userEditForm.action = `/edit_user/${btn.dataset.userPk}/`;
+      document.getElementById('userUsername').value = btn.dataset.userUsername;
+      document.getElementById('userFirst').value = btn.dataset.userFirst;
+      document.getElementById('userLast').value = btn.dataset.userLast;
+      document.getElementById('userEmail').value = btn.dataset.userEmail;
+      document.getElementById('userIsStaff').checked = btn.dataset.userStaff === 'true';
+      const orgSelect = document.getElementById('userOrg');
+      Array.from(orgSelect.options).forEach(opt => {
+        opt.selected = opt.value === btn.dataset.userOrg;
+      });
+      userModal.classList.add('active');
+    });
+  });
+
+  document.getElementById('userModalClose').addEventListener('click', closeAll);
+  document.getElementById('userModalCancel').addEventListener('click', closeAll);
+  userModal.addEventListener('click', e => { if (e.target === userModal) closeAll(); });
+
+  // Password reset modal
+  const pwModal = document.getElementById('pwModal');
+  const pwForm = document.getElementById('pwForm');
+
+  document.querySelectorAll('.action-btn--key').forEach(btn => {
+    btn.addEventListener('click', () => {
+      pwForm.action = `/reset_password/${btn.dataset.userPk}/`;
+      document.getElementById('pwUserLabel').textContent = btn.dataset.userName;
+      document.getElementById('pwNew').value = '';
+      document.getElementById('pwConfirm').value = '';
+      pwModal.classList.add('active');
+    });
+  });
+
+  document.getElementById('pwModalClose').addEventListener('click', closeAll);
+  document.getElementById('pwModalCancel').addEventListener('click', closeAll);
+  pwModal.addEventListener('click', e => { if (e.target === pwModal) closeAll(); });
+
+  document.getElementById('pwForm').addEventListener('submit', e => {
+    if (document.getElementById('pwNew').value !== document.getElementById('pwConfirm').value) {
+      e.preventDefault();
+      alert('{% translate "Passwörter stimmen nicht überein." %}');
+    }
+  });
+</script>
+
+<style>
+  .action-btn--key { background: #fefce8; color: #ca8a04; }
+  .action-btn--key:hover { background: #fef9c3; color: #ca8a04; }
+
+  .portal-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+  }
+  .portal-modal-overlay.active { display: flex; }
+
+  .portal-modal {
+    background: #fff;
+    border-radius: 12px;
+    padding: 28px;
+    width: 100%;
+    max-width: 520px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    margin: 16px;
+  }
+
+  .portal-modal-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .portal-modal-title { font-size: 1.1rem; font-weight: 700; color: var(--text-primary); margin: 0; }
+
+  .portal-modal-close {
+    background: none; border: none;
+    font-size: 1.4rem; color: var(--text-secondary);
+    cursor: pointer; line-height: 1; padding: 0;
+  }
+  .portal-modal-close:hover { color: var(--text-primary); }
+
+  .portal-modal-footer {
+    display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;
+  }
+</style>
+
+{% endblock %}

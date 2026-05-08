@@ -1,0 +1,654 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block title %}{% translate "Kundenportal" %}{% endblock %}
+
+{% block content %}
+<div class="portal-layout">
+
+  <!-- Sidebar -->
+  <aside class="portal-sidebar">
+    <div class="sidebar-header">
+      <img src="{{ org.logo.url }}" alt="{{ org.name }}" class="sidebar-logo">
+      <span class="sidebar-title">{% translate "Kundenportal" %}</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <p class="nav-section-label">{% translate "Downloads" %}</p>
+      <a href="#" class="nav-item active" data-tab="manuals">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.966 8.966 0 00-6 2.292m0-14.25v14.25" />
+        </svg>
+        {% translate "Handbücher" %}
+      </a>
+      <a href="#" class="nav-item" data-tab="software">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25" />
+        </svg>
+        {% translate "Software" %}
+      </a>
+      <a href="#" class="nav-item" data-tab="data">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 2.625c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125m16.5 5.625c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125" />
+        </svg>
+        {% translate "Messdaten" %}
+      </a>
+
+      <p class="nav-section-label" style="margin-top:20px;">{% translate "Support" %}</p>
+      <a href="#" class="nav-item" data-tab="ticket">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-5.25h5.25M7.5 15h3M3.375 5.25c-.621 0-1.125.504-1.125 1.125v3.026a2.999 2.999 0 010 5.198v3.026c0 .621.504 1.125 1.125 1.125h17.25c.621 0 1.125-.504 1.125-1.125v-3.026a2.999 2.999 0 010-5.198V6.375c0-.621-.504-1.125-1.125-1.125H3.375z" />
+        </svg>
+        {% translate "Ticket öffnen" %}
+      </a>
+      <a href="#" class="nav-item" data-tab="my-tickets">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+        </svg>
+        {% translate "Meine Tickets" %}
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">{{ request.user.get_initials|default:request.user.username|first|upper }}</div>
+        <div class="user-details">
+          <span class="user-name">{{ request.user.get_full_name|default:request.user.username }}</span>
+          <span class="user-org">{{ request.user.organization.name|default:"—" }}</span>
+        </div>
+      </div>
+    <form method="post" action="{% url 'logout' %}" class="logout-form">
+        {% csrf_token %}
+        <button type="submit" class="logout-btn" title="{% translate 'Abmelden' %}">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" />
+            </svg>
+        </button>
+    </form>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main class="portal-main">
+
+    <!-- Manuals tab -->
+    <div class="tab-panel active" id="tab-manuals">
+      <div class="panel-header">
+        <h2 class="panel-title">{% translate "Handbücher" %}</h2>
+        <span class="panel-count">{{ manuals|length }} {% translate "Dateien" %}</span>
+      </div>
+
+      {% if manuals %}
+      <div class="file-list">
+        {% for item in manuals %}
+        <div class="file-card">
+          <div class="file-icon file-icon--pdf">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+            </svg>
+          </div>
+          <div class="file-info">
+            <span class="file-name">{{ item.name }}</span>
+            {% if item.description %}
+            <p class="file-description">{{ item.description }}</p>
+            {% endif %}
+            <span class="file-meta">{% translate "Hochgeladen am" %} {{ item.created_at|date:"d.m.Y" }}</span>
+          </div>
+          <a href="{{ item.file.url }}" class="download-btn" download>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+            </svg>
+            {% translate "Herunterladen" %}
+          </a>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <p>{% translate "Keine Handbücher verfügbar." %}</p>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Software tab -->
+    <div class="tab-panel" id="tab-software">
+      <div class="panel-header">
+        <h2 class="panel-title">{% translate "Software" %}</h2>
+        <span class="panel-count">{{ software|length }} {% translate "Dateien" %}</span>
+      </div>
+
+      {% if software %}
+      <div class="file-list">
+        {% for item in software %}
+        <div class="file-card">
+          <div class="file-icon file-icon--software">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25" />
+            </svg>
+          </div>
+          <div class="file-info">
+            <span class="file-name">{{ item.name }}</span>
+            {% if item.description %}
+            <p class="file-description">{{ item.description }}</p>
+            {% endif %}
+            <span class="file-meta">{% translate "Hochgeladen am" %} {{ item.created_at|date:"d.m.Y" }}</span>
+          </div>
+          <a href="{{ item.file.url }}" class="download-btn" download>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+            </svg>
+            {% translate "Herunterladen" %}
+          </a>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <p>{% translate "Keine Software verfügbar." %}</p>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Data tab -->
+    <div class="tab-panel" id="tab-data">
+      <div class="panel-header">
+        <h2 class="panel-title">{% translate "Messdaten" %}</h2>
+        <span class="panel-count">{{ data|length }} {% translate "Dateien" %}</span>
+      </div>
+
+      {% if data %}
+      <div class="file-list">
+        {% for item in data %}
+        <div class="file-card">
+          <div class="file-icon file-icon--data">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 2.625c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125m16.5 5.625c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125" />
+            </svg>
+          </div>
+          <div class="file-info">
+            <span class="file-name">{{ item.name }}</span>
+            {% if item.description %}
+            <p class="file-description">{{ item.description }}</p>
+            {% endif %}
+            <span class="file-meta">{% translate "Hochgeladen am" %} {{ item.created_at|date:"d.m.Y" }}</span>
+          </div>
+          <a href="{{ item.file.url }}" class="download-btn" download>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+            </svg>
+            {% translate "Herunterladen" %}
+          </a>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <p>{% translate "Keine Messdaten verfügbar." %}</p>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Open ticket tab -->
+    <div class="tab-panel" id="tab-ticket">
+      <div class="panel-header">
+        <h2 class="panel-title">{% translate "Ticket öffnen" %}</h2>
+      </div>
+
+      <div class="upload-card">
+        <form method="post" action="{% url 'open_ticket' %}">
+          {% csrf_token %}
+          <div class="upload-grid">
+            <div class="form-group form-group--full">
+              <label class="form-label">{% translate "Betreff" %}</label>
+              <input type="text" name="title" class="form-control" required>
+            </div>
+            <div class="form-group form-group--full">
+              <label class="form-label">{% translate "Beschreibung" %}</label>
+              <textarea name="description" class="form-control" rows="5" placeholder="{% translate 'Bitte beschreiben Sie Ihr Anliegen.' %}"></textarea>
+            </div>
+          </div>
+          <button type="submit" class="upload-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+            </svg>
+            {% translate "Absenden" %}
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- My tickets tab -->
+    <div class="tab-panel" id="tab-my-tickets">
+      <div class="panel-header">
+        <h2 class="panel-title">{% translate "Meine Tickets" %}</h2>
+        <span class="panel-count">{{ tickets|length }}</span>
+      </div>
+
+      {% if tickets %}
+      <div class="file-list">
+        {% for ticket in tickets %}
+        <div class="file-card">
+          <div class="file-icon file-icon--ticket">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-5.25h5.25M7.5 15h3M3.375 5.25c-.621 0-1.125.504-1.125 1.125v3.026a2.999 2.999 0 010 5.198v3.026c0 .621.504 1.125 1.125 1.125h17.25c.621 0 1.125-.504 1.125-1.125v-3.026a2.999 2.999 0 010-5.198V6.375c0-.621-.504-1.125-1.125-1.125H3.375z" />
+            </svg>
+          </div>
+          <div class="file-info">
+            <span class="file-name">{{ ticket.title }}</span>
+            {% if ticket.description %}<p class="file-description">{{ ticket.description|truncatechars:120 }}</p>{% endif %}
+            <div class="file-meta-row">
+              <span class="file-meta">{{ ticket.created_at|date:"d.m.Y" }}</span>
+              <span class="status-badge status-badge--{{ ticket.status }}">
+                {{ ticket.get_status_display }}
+              </span>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state"><p>{% translate "Noch keine Tickets eingereicht." %}</p></div>
+      {% endif %}
+    </div>
+
+  </main>
+</div>
+
+<style>
+  :root {
+    --sidebar-width: 260px;
+    --bg: #f4f5f7;
+    --sidebar-bg: #1a1f2e;
+    --sidebar-text: #a0a8c0;
+    --sidebar-active: #ffffff;
+    --sidebar-active-bg: rgba(255,255,255,0.08);
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --card-bg: #ffffff;
+    --text-primary: #111827;
+    --text-secondary: #6b7280;
+    --border: #e5e7eb;
+    --radius: 10px;
+  }
+
+  body {
+    background: var(--bg);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    margin: 0;
+  }
+
+  /* Layout */
+  .portal-layout {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* Sidebar */
+  .portal-sidebar {
+    width: var(--sidebar-width);
+    background: var(--sidebar-bg);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: 100;
+  }
+
+  .sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 24px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .sidebar-logo {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+  }
+
+  .sidebar-title {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.01em;
+  }
+
+  .sidebar-nav {
+    flex: 1;
+    padding: 20px 12px;
+    overflow-y: auto;
+  }
+
+  .nav-section-label {
+    color: var(--sidebar-text);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0 8px;
+    margin: 0 0 8px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: var(--sidebar-text);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background 0.15s, color 0.15s;
+    margin-bottom: 2px;
+  }
+
+  .nav-item:hover {
+    background: var(--sidebar-active-bg);
+    color: var(--sidebar-active);
+  }
+
+  .nav-item.active {
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  .sidebar-footer {
+    padding: 16px 20px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .user-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  .user-details {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .user-name {
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .user-org {
+    color: var(--sidebar-text);
+    font-size: 0.75rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .logout-btn {
+    color: var(--sidebar-text);
+    transition: color 0.15s;
+    flex-shrink: 0;
+  }
+
+  .logout-btn:hover {
+    color: #ffffff;
+  }
+
+  .logout-form {
+    margin: 0;
+    padding: 0;
+    display: flex;
+   }
+
+  /* Main */
+  .portal-main {
+    margin-left: var(--sidebar-width);
+    flex: 1;
+    padding: 32px;
+    max-width: 960px;
+  }
+
+  /* Tab panels */
+  .tab-panel {
+    display: none;
+    animation: fadeIn 0.2s ease;
+  }
+
+  .tab-panel.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .panel-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .panel-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+  }
+
+  .panel-count {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+
+  /* File cards */
+  .file-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .file-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: box-shadow 0.15s, border-color 0.15s;
+  }
+
+  .file-card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    border-color: #d1d5db;
+  }
+
+  .file-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .file-icon--pdf { background: #fef2f2; color: #dc2626; }
+  .file-icon--software { background: #eff6ff; color: #2563eb; }
+  .file-icon--data { background: #f0fdf4; color: #16a34a; }
+
+  .file-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .file-name {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+  }
+
+  .file-version {
+    display: inline-block;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 1px 7px;
+    border-radius: 999px;
+    margin-left: 6px;
+  }
+
+  .file-description {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin: 2px 0 0;
+    line-height: 1.4;
+  }
+
+  .file-meta {
+    color: #9ca3af;
+    font-size: 0.78rem;
+  }
+
+  .download-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background 0.15s, transform 0.1s;
+    flex-shrink: 0;
+  }
+
+  .download-btn:hover {
+    background: var(--accent-hover);
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+
+  /* Empty state */
+  .empty-state {
+    background: var(--card-bg);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 48px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+
+  /* Upload card */
+  .upload-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 24px;
+  }
+
+  .upload-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .form-group { display: flex; flex-direction: column; gap: 4px; }
+  .form-group--full { grid-column: 1 / -1; }
+  .form-label { font-size: 0.82rem; font-weight: 500; color: #374151; }
+
+  .form-control {
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-size: 0.88rem;
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color 0.15s;
+    font-family: inherit;
+    width: 100%;
+    box-sizing: border-box;
+    resize: vertical;
+  }
+  .form-control:focus { border-color: var(--accent); }
+
+  .upload-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--accent); color: #fff;
+    border: none; border-radius: 8px;
+    padding: 9px 18px; font-size: 0.88rem; font-weight: 600;
+    cursor: pointer; transition: background 0.15s;
+    font-family: inherit;
+  }
+  .upload-btn:hover { background: var(--accent-hover); }
+
+  /* Ticket */
+  .file-icon--ticket { background: #fff7ed; color: #ea580c; }
+
+  .file-meta-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+  .status-badge {
+    font-size: 0.72rem; font-weight: 600;
+    padding: 2px 8px; border-radius: 999px;
+  }
+  .status-badge--open { background: #fef9c3; color: #a16207; }
+  .status-badge--in_progress { background: #eff6ff; color: #2563eb; }
+  .status-badge--resolved { background: #f0fdf4; color: #16a34a; }
+</style>
+
+<script>
+  const navItems = document.querySelectorAll('.nav-item');
+  const panels = document.querySelectorAll('.tab-panel');
+
+  navItems.forEach(item => {
+    item.addEventListener('click', e => {
+      e.preventDefault();
+      const tab = item.dataset.tab;
+
+      navItems.forEach(n => n.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+
+      item.classList.add('active');
+      document.getElementById('tab-' + tab).classList.add('active');
+    });
+  });
+</script>
+
+{% endblock %}
